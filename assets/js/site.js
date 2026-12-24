@@ -101,41 +101,43 @@
   }
 
   /* ------------------------------------------------------------------------
-     Theme — Editorial Paper / WinDbg Amber
+     Theme — Editorial Paper / Crimson
      ------------------------------------------------------------------------ */
   function applyTheme(theme) {
-    var dark = theme === 'dark';
-    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var crimson = theme === 'crimson';
+    root.setAttribute('data-theme', crimson ? 'crimson' : 'light');
     var btn = $('#theme-toggle');
     if (btn) {
-      var label = dark ? 'Switch to Editorial Paper light theme' : 'Switch to WinDbg Amber dark theme';
+      var label = crimson ? 'Switch to Editorial Paper light theme' : 'Switch to Crimson dark theme';
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
-      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', crimson ? 'true' : 'false');
     }
     var meta = $('meta[name="theme-color"]');
-    if (dark) {
+    if (crimson) {
       if (!meta) {
         meta = doc.createElement('meta');
         meta.setAttribute('name', 'theme-color');
         doc.head.appendChild(meta);
       }
-      meta.setAttribute('content', '#111216');
+      meta.setAttribute('content', '#0c0809');
     } else if (meta) {
       meta.setAttribute('content', '#faf8f4');
     }
   }
 
   function initTheme() {
-    var booted = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    // Migrate the retired 'dark' preference to the crimson theme.
+    if (rawGet(KEY_THEME) === 'dark') rawSet(KEY_THEME, 'crimson');
+    var booted = root.getAttribute('data-theme') === 'crimson' ? 'crimson' : 'light';
     applyTheme(booted);
     var btn = $('#theme-toggle');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      var next = root.getAttribute('data-theme') === 'crimson' ? 'light' : 'crimson';
       rawSet(KEY_THEME, next);
       applyTheme(next);
-      showToast(next === 'dark' ? 'WinDbg Amber theme on' : 'Editorial Paper theme on');
+      showToast(next === 'crimson' ? 'Crimson theme on' : 'Editorial Paper theme on');
     });
   }
 
